@@ -1,0 +1,66 @@
+/* --- General Body & Page Control --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; color: #333; margin: 0; padding: 20px;
+}
+.page { display: none; }
+/* By default we hide all, JS controls visibility */
+
+.container {
+    max-width: 1600px; margin: auto; background: #fff; padding: 25px;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.btn {
+    display: inline-block; text-decoration: none; text-align: center;
+    padding: 10px 20px; border: none; border-radius: 6px; font-size: 16px;
+    cursor: pointer; transition: background-color 0.3s, transform 0.1s;
+}
+.btn:disabled { background: #ccc; cursor: not-allowed; opacity: 0.6; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background-color: #007bff; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-success { background-color: #28a745; color: white; }
+.btn-danger { background-color: #dc3545; color: white; } /* Logout Button Color */
+
+/* --- Page 1: Welcome/Login Page --- */
+#welcomePage-container { text-align: center; padding: 80px 20px; max-width: 800px; }
+#welcomePage-container h1 { font-size: 48px; color: #005a9e; margin: 0; }
+#welcomePage-container .subtitle { font-size: 18px; color: #777; margin-top: 5px; font-style: italic; }
+#welcomePage-container .input-group { margin-top: 40px; }
+#welcomePage-container label { display: block; margin-bottom: 8px; font-weight: bold; }
+#welcomePage-container input[type="text"] { padding: 12px; width: 300px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; margin-bottom: 10px;}
+
+/* --- Page 2: Roster Creation --- */
+.header { border-bottom: 2px solid #e9ecef; padding-bottom: 20px; margin-bottom: 20px; }
+.header-flex { display: flex; justify-content: space-between; align-items: center; } /* New Header Layout */
+.header h1 { color: #005a9e; margin: 0; font-size: 28px; }
+
+.top-controls { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; }
+.input-grid { display: flex; gap: 20px; margin-bottom: 25px; }
+.input-grid > div { flex: 1; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #f9f9fb;}
+#flstData { width: 100%; height: 150px; text-transform: uppercase; }
+
+input, textarea, select { text-transform: uppercase; }
+.prefixed-input { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; }
+.prefixed-input span { padding: 6px 8px; background: #e9ecef; color: #495057; font-weight: bold; }
+.prefixed-input input { border: none; outline: none; padding: 6px 8px; width: 100%; }
+
+.roster-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+#dutyRosterGenerator .roster-table { table-layout: fixed; } 
+.roster-table th, .roster-table td { border: 1px solid #dee2e6; padding: 8px; text-align: left; vertical-align: middle; }
+.roster-table thead { background-color: #005a9e; color: white; }
+
+#dutyRosterGenerator .roster-table td { padding: 5px 10px; }
+#dutyRosterGenerator .roster-table td > input[type="text"] {
+    box-sizing: border-box; width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 6px 8px;
+}
+
+.btn-add { background-color: #28a745; color: white; border-radius: 50%; width: 28px; height: 28px; font-size: 18px; border: none; cursor: pointer; }
+.btn-delete { background-color: #dc3545; color: white; border-radius: 4px; padding: 4px 10px; font-size: 14px; border: none; cursor: pointer; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.position-card { background-color: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.position-card .pos-title { font-weight: bold; color: #005a9e; font-size: 16px; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+.position-card-manager { background-color: #eaf5ff; border-left: 4px solid #005a9e; }
+.position-card-manager .pos-title { color: #005a9e; font-size: 16px; }
+.name-item input { width: 100%; border: 1px solid #ccc; padding: 6px; border-radius: 4px; margin-bottom: 5px; }

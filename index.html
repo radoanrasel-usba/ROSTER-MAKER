@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Roster Maker</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAGE 1: LOGIN / WELCOME -->
+    <div id="welcomePage" class="page">
+        <div class="container" id="welcomePage-container">
+            <p>Welcome To</p>
+            <h1>Aviation Roster Maker</h1>
+            <p class="subtitle">invention of radoan rasel</p>
+            <div class="input-group">
+                <label for="creatorName">Creator Name</label>
+                <input type="text" id="creatorName" placeholder="Enter your name">
+                <br>
+                <button class="btn btn-primary" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ROSTER CREATION -->
+    <div id="creationPage" class="page">
+        <div class="container">
+            <div class="header header-flex">
+                <h1>Roster Creation</h1>
+                <button id="logoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+            
+            <div class="top-controls">
+                <div><label for="rosterDate">Date:</label><input type="date" id="rosterDate"></div>
+                <div><label for="shiftSelector">Session:</label><select id="shiftSelector"><option value="" disabled selected>Select Session</option><option value="MORNING">MORNING</option><option value="EVENING">EVENING</option></select></div>
+            </div>
+            
+            <div class="input-grid">
+                <div><label for="flstData"><strong>1. Copy and Paste Flight Data</strong></label><textarea id="flstData" placeholder="Paste FLST data here..."></textarea></div>
+                <div><label for="fileInput"><strong>2. Upload Duty Plan (XLSX file)</strong></label><input id="fileInput" type="file" accept=".xlsx,.xls" style="margin-top:8px; display: block;" /><span id="uploadStatus" class="status"></span></div>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;"><button class="btn btn-success" id="unifiedGenerateBtn" style="padding: 12px 30px; font-size: 18px;">Generate</button></div>
+            
+            <hr style="border: 1px dashed #ccc; margin: 40px 0;">
+            
+            <h2>Generated Previews</h2>
+            <div id="dutyRosterGenerator">
+                <h3>Flight Duty Roster Preview</h3>
+                <h4>DOMESTIC FLIGHTS</h4>
+                <div class="roster-table-wrapper" id="dom-roster-preview">
+                    <table class="roster-table">
+                        <thead><tr><th>Action</th><th>BAY</th><th>PL</th><th>FLT No</th><th>SEC</th><th>A/C</th><th>TIME</th><th>TRIM MAN</th><th>GOLF 7</th><th>Remove</th></tr></thead>
+                        <tbody id="rosterBodyDom"></tbody>
+                    </table>
+                </div>
+                <h4 style="margin-top: 25px;">INTERNATIONAL FLIGHTS</h4>
+                <div class="roster-table-wrapper" id="int-roster-preview">
+                    <table class="roster-table">
+                        <thead><tr><th>Action</th><th>BAY</th><th>PL</th><th>FLT No</th><th>SEC</th><th>A/C</th><th>TIME</th><th>TRIM MAN</th><th>GOLF 7</th><th>Remove</th></tr></thead>
+                        <tbody id="rosterBodyInt"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="dutyPlanGenerator" style="margin-top: 30px;">
+                <h3>Duty Plan Preview</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="section"><h4>DOMESTIC Assignments</h4><div id="domGrid" class="grid"></div></div>
+                    <div class="section"><h4>INTERNATIONAL Assignments</h4><div id="intGrid" class="grid"></div></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;"><button class="btn btn-success" id="createRosterBtn">Create Final Roster</button></div>
+        </div>
+    </div>
+    
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
