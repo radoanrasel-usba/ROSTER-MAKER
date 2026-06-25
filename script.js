@@ -470,7 +470,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const sessionTitle = document.getElementById('shiftSelector').value + " DUTY ROSTER";
         
         tempContainer.innerHTML = `
-            <div class="pdf-header"><h1>CSD DUTY ROSTER</h1><p>Date: ${date} | Created By: ${creatorName}</p><h3>${sessionTitle}</h3></div>
+            <div class="pdf-header">
+                <h1>US BANGLA AIRLINES</h1>
+                <h3>CSD DUTY ROSTER</h3>
+                <p>Date: ${date}</p>
+                <h3>${sessionTitle}</h3>
+            </div>
             <div class="final-roster-grid">
                 <div class="flight-duty-column" id="dutyRosterResult"></div>
                 <div class="assignments-column" id="domesticAssignmentsResult"></div>
